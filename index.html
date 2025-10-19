@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Ulang Tahun Spesial! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="hbd-song" src="happy_birthday.mp3" loop></audio> 
+    <div id="screen1" class="screen active">
+        <div class="password-box">
+            <h1>Masukkan Kode Rahasia</h1>
+            <input type="password" id="password-input" placeholder="Ketik di sini...">
+            <button onclick="checkPassword()">Masuk</button>
+            <p id="password-message"></p>
+        </div>
+    </div>
+
+    <div id="screen2" class="screen">
+        <div id="fireworks-container">
+            </div>
+        <div class="cake-scene">
+            <div class="cake-box">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="icing"></div>
+                    <div class="drip drip1"></div>
+                    <div class="drip drip2"></div>
+                    <div class="drip drip3"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="next-button" onclick="goToScreen3()">Buka Ucapan</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <div class="message-box">
+            <h2>Happy Birthday My Boy!</h2>
+            <p>On your special day, I want you to know how much you mean to me. You're my everything, and I'm so grateful to have you.</p>
+            <p>You deserve all the happiness in the world and may all your dream came true. I Love You</p>
+            <p class="signature">From, Your Love Dewi</p>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = "231099"; // Ganti dengan password yang Anda inginkan
+        const audio = document.getElementById('hbd-song');
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            const message = document.getElementById('password-message');
+
+            if (input === correctPassword) {
+                // Sembunyikan layar 1 dan tampilkan layar 2
+                document.getElementById('screen1').classList.remove('active');
+                document.getElementById('screen2').classList.add('active');
+                
+                // Putar lagu Happy Birthday
+                audio.play().catch(error => {
+                    console.log("Autoplay diblokir:", error);
+                    // Beri tahu pengguna untuk mengklik untuk memutar
+                    alert("Klik OK untuk mendengar lagu Happy Birthday!");
+                    audio.play();
+                });
+
+                // Inisialisasi Kembang Api (jika menggunakan library/kode JS yang lebih kompleks)
+                // Di sini hanya penanda. Animasi CSS kembang api tetap berjalan.
+
+            } else {
+                message.textContent = "Kode salah. Coba lagi!";
+                message.style.color = "red";
+                document.getElementById('password-input').value = ""; // Kosongkan input
+            }
+        }
+
+        function goToScreen3() {
+            // Sembunyikan layar 2 dan tampilkan layar 3
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+            // Stop lagu atau biarkan berlanjut (sesuai selera)
+        }
+    </script>
+
+</body>
+</html>
